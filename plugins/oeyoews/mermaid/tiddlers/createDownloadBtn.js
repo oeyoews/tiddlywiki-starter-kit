@@ -5,6 +5,14 @@ module-type: library
 
 \*/
 
+const VISUAL_FULLSCREEN_CLASS = 'mermaid-visual-fullscreen';
+const VISUAL_FULLSCREEN_BODY_CLASS = 'mermaid-visual-fullscreen-open';
+
+let activeContainer = null;
+let placeholder = null;
+let originalParent = null;
+let originalNextSibling = null;
+
 function downloadSvg(svgContent, filename) {
   // 创建Blob对象
   const blob = new Blob([svgContent], { type: 'image/svg+xml' });
@@ -24,16 +32,68 @@ function downloadSvg(svgContent, filename) {
   URL.revokeObjectURL(url);
 }
 
-// 改用$tw.modal 需要再次渲染
+function setFullscreenButtonTitle(element, title) {
+  const fullscreenButton = element.querySelector('.mermaid-fullscreen-btn');
+  if (fullscreenButton) {
+    fullscreenButton.title = title;
+  }
+}
+
+function onVisualFullscreenKeydown(event) {
+  if (event.key === 'Escape' && activeContainer) {
+    event.preventDefault();
+    closeVisualFullscreen(activeContainer);
+  }
+}
+
+function closeVisualFullscreen(element) {
+  if (!element) return;
+
+  element.classList.remove(VISUAL_FULLSCREEN_CLASS);
+  document.body.classList.remove(VISUAL_FULLSCREEN_BODY_CLASS);
+  setFullscreenButtonTitle(element, '全屏显示');
+
+  if (placeholder && originalParent) {
+    originalParent.insertBefore(element, originalNextSibling);
+    placeholder.remove();
+  }
+
+  placeholder = null;
+  originalParent = null;
+  originalNextSibling = null;
+
+  if (activeContainer === element) {
+    activeContainer = null;
+  }
+
+  document.removeEventListener('keydown', onVisualFullscreenKeydown);
+}
+
+function openVisualFullscreen(element) {
+  if (activeContainer && activeContainer !== element) {
+    closeVisualFullscreen(activeContainer);
+  }
+
+  originalParent = element.parentNode;
+  originalNextSibling = element.nextSibling;
+  placeholder = document.createElement('div');
+  placeholder.className = 'mermaid-fullscreen-placeholder';
+  placeholder.style.height = `${element.offsetHeight}px`;
+  originalParent.insertBefore(placeholder, element);
+
+  document.body.appendChild(element);
+  element.classList.add(VISUAL_FULLSCREEN_CLASS);
+  document.body.classList.add(VISUAL_FULLSCREEN_BODY_CLASS);
+  setFullscreenButtonTitle(element, '退出全屏');
+  activeContainer = element;
+  document.addEventListener('keydown', onVisualFullscreenKeydown);
+}
+
 function toggleFullscreen(element) {
-  if (!document.fullscreenElement) {
-    element.requestFullscreen().catch((err) => {
-      console.warn(`全屏请求失败: ${err.message}`);
-    });
+  if (element.classList.contains(VISUAL_FULLSCREEN_CLASS)) {
+    closeVisualFullscreen(element);
   } else {
-    if (document.exitFullscreen) {
-      document.exitFullscreen();
-    }
+    openVisualFullscreen(element);
   }
 }
 

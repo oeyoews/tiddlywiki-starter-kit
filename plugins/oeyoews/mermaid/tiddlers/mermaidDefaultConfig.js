@@ -7,10 +7,8 @@ module-type: library
 
 const options = {
   securityLevel: 'loose',
-  theme: 'default',
+  theme: 'classic',
   startOnLoad: false,
-  htmlLabels: true,
-  logLevel: 5,
   suppressErrorRendering: true,
   sequence: { showSequenceNumbers: false },
 };

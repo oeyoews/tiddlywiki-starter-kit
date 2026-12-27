@@ -1,0 +1,380 @@
+title: $:/plugins/oeyoews/mermaid-full/readme
+description: Mermaid 13 full diagram pack
+
+!! 功能特点
+
+* 依赖 `$:/plugins/oeyoews/mermaid`
+* 补齐 Mermaid 13 其余官方图种
+
+!! 使用方法
+
+先启用 Mermaid base 插件，再启用本插件。
+
+!! 图表示例
+
+!!! class
+
+```mermaid
+classDiagram
+    class Plugin {
+      +render()
+    }
+    class MermaidFull {
+      +registerPlugins()
+    }
+    Plugin <|-- MermaidFull
+```
+
+!!! er
+
+```mermaid
+erDiagram
+    CUSTOMER ||--o{ ORDER : places
+    ORDER ||--|{ LINE-ITEM : contains
+```
+
+!!! gantt
+
+```mermaid
+gantt
+    title Plugin Plan
+    dateFormat YYYY-MM-DD
+    section Build
+        Base plugin :a1, 2026-12-20, 3d
+        Full plugin :after a1, 2d
+```
+
+!!! mindmap
+
+```mermaid
+mindmap
+  root((Mermaid))
+    Base
+      flowchart
+      sequence
+    Full
+      class
+      extra diagrams
+```
+
+!!! gitGraph
+
+```mermaid
+gitGraph
+   commit
+   branch develop
+   checkout develop
+   commit
+   checkout main
+   merge develop
+```
+
+!!! journey
+
+```mermaid
+journey
+    title Write a diagram
+    section Draft
+      Open wiki: 5: Me
+      Write mermaid: 4: Me
+    section Review
+      Check SVG: 3: Me
+```
+
+!!! kanban
+
+```mermaid
+kanban
+  todo[Todo]
+    docs[Write examples]
+  doing[In progress]
+    render[Render diagrams]
+  done[Done]
+    ship[Ship plugin]
+```
+
+!!! requirement
+
+```mermaid
+requirementDiagram
+    requirement render_req {
+    id: 1
+    text: Render mermaid blocks.
+    risk: low
+    verifymethod: test
+    }
+    element plugin {
+    type: tiddlywiki
+    }
+    plugin - satisfies -> render_req
+```
+
+!!! sankey
+
+```mermaid
+sankey
+
+Wiki,Plugin,8
+Plugin,SVG,8
+Plugin,Error,1
+```
+
+!!! timeline
+
+```mermaid
+timeline
+    title TiddlyWiki History
+    2004 : TiddlyWiki Classic
+    2014 : TiddlyWiki5
+    2026 : Mermaid 13
+```
+
+!!! quadrant
+
+```mermaid
+quadrantChart
+    title Reach and engagement
+    x-axis Low Reach --> High Reach
+    y-axis Low Engagement --> High Engagement
+    quadrant-1 Expand
+    quadrant-2 Promote
+    quadrant-3 Re-evaluate
+    quadrant-4 Improve
+    Campaign A: [0.3, 0.6]
+    Campaign B: [0.7, 0.4]
+```
+
+!!! xychart
+
+```mermaid
+xychart
+    title "Sales"
+    x-axis [jan, feb, mar]
+    y-axis "Revenue" 0 --> 100
+    bar [50, 60, 75]
+    line [50, 60, 75]
+```
+
+!!! packet
+
+```mermaid
+packet
+0-15: "Source Port"
+16-31: "Destination Port"
+32-63: "Sequence Number"
+```
+
+!!! block
+
+```mermaid
+block
+  columns 3
+  a["Wiki"] b["Plugin"] c["SVG"]
+  a --> b --> c
+```
+
+!!! c4
+
+```mermaid
+C4Context
+    title Wiki Context
+    Person(user, "Reader")
+    System(wiki, "TiddlyWiki", "Local notebook")
+    Rel(user, wiki, "Reads")
+```
+
+!!! architecture
+
+```mermaid
+architecture
+    group api(cloud)[API]
+    service db(database)[Database] in api
+    service server(server)[Server] in api
+    db:R --> L:server
+```
+
+!!! radar
+
+```mermaid
+radar
+  title Grades
+  axis m["Math"], s["Science"], e["English"]
+  curve a["Alice"]{85, 90, 80}
+  curve b["Bob"]{70, 75, 85}
+  max 100
+  min 0
+```
+
+!!! treemap
+
+```mermaid
+treemap
+"Plugins"
+    "Mermaid": 12
+    "Markdown": 20
+    "UI": 15
+```
+
+!!! treeView
+
+```mermaid
+treeView
+    plugins/
+        mermaid/
+            readme.tid
+        mermaid-full/
+            readme.tid
+```
+
+!!! ishikawa
+
+```mermaid
+ishikawa
+    Blurry Photo
+    Process
+        Out of focus
+        Shutter speed too slow
+    User
+        Shaky hands
+```
+
+!!! venn
+
+```mermaid
+venn
+  title Team overlap
+  set Frontend
+  set Backend
+  union Frontend,Backend["APIs"]
+```
+
+!!! wardley
+
+```mermaid
+wardley
+title Tea Shop
+anchor Business [0.95, 0.63]
+component Cup of Tea [0.79, 0.61]
+component Tea [0.63, 0.81]
+Business -> Cup of Tea
+Cup of Tea -> Tea
+```
+
+!!! usecase
+
+```mermaid
+usecase
+direction LR
+actor Reader("Reader")
+systemBoundary "Wiki"
+  View("View diagram")
+end
+Reader --> View
+```
+
+!!! cynefin
+
+```mermaid
+cynefin
+  title Incident Response
+  complex
+    "Investigate root cause"
+  complicated
+    "Expert review"
+  clear
+    "Restart service"
+  chaotic
+    "Page on-call"
+  confusion
+    "Unknown failure"
+```
+
+!!! eventmodeling
+
+```mermaid
+eventmodeling
+
+tf 01 ui CartUI
+tf 02 cmd AddItem
+tf 03 evt ItemAdded
+```
+
+!!! agentflow
+
+```mermaid
+agentflow TB
+  flow reviewer["Review Agent"]
+    changes["Gather changes"]@{ shape: input }
+    analyse["Analyse diff"]@{ shape: task }
+    lint["run_linter"]@{ shape: tool }
+    ok["Clean?"]@{ shape: decision }
+    changes --> analyse --> lint --> ok
+  end
+```
+
+!!! json
+
+```mermaid
+json
+{
+  "plugin": "mermaid-full",
+  "version": 13,
+  "diagrams": ["class", "mindmap"]
+}
+```
+
+!!! yaml
+
+```mermaid
+yaml
+plugin: mermaid-full
+version: 13
+diagrams:
+  - class
+  - mindmap
+```
+
+!!! railroad
+
+```mermaid
+railroad
+title Expression
+expression = sequence(nonterminal("term"), optional(terminal(";"))) ;
+term = choice(terminal("id"), terminal("number")) ;
+```
+
+!!! railroad-ebnf
+
+```mermaid
+railroad-ebnf
+title Digit
+digit = "0" | "1" | "2" | "3" | "4" | "5" | "6" | "7" | "8" | "9" ;
+```
+
+!!! railroad-abnf
+
+```mermaid
+railroad-abnf
+title Phone
+phone = [ "+" country-code ] subscriber ;
+country-code = 1*DIGIT ;
+subscriber = 1*( DIGIT / "-" ) ;
+```
+
+!!! railroad-peg
+
+```mermaid
+railroad-peg
+title Identifier
+Identifier <- Letter Letter* ;
+Letter <- "a" / "b" / "c" ;
+```
+
+!!! zenuml
+
+```mermaid
+zenuml
+    title Demo
+    Wiki->Mermaid: render
+    Mermaid->Wiki: SVG
+```

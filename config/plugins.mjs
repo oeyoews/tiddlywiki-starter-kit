@@ -56,6 +56,7 @@ const oeyoewsPlugins = [
   // 'mermaid930',
   // 'markdown-it-mermaid',
   'mermaid',
+  'mermaid-full', // 全量图插件，依赖 mermaid
   'medium-zoom',
   'neotw-draft-better',
   // 'confetti',

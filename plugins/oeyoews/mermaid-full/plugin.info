@@ -1,0 +1,17 @@
+{
+  "title": "$:/plugins/oeyoews/mermaid-full",
+  "description": "Mermaid 13 full diagram pack",
+  "author": "oeyoews",
+  "version": "13.0.0",
+  "core-version": ">=5.3.0",
+  "type": "application/json",
+  "plugin-type": "plugin",
+  "name": "Mermaid Full",
+  "meat#disabled": "yes",
+  "qrcode": "yes",
+  "created": "2026-12-27",
+  "dependents": [
+    "$:/plugins/oeyoews/mermaid"
+  ],
+  "list": "readme"
+}

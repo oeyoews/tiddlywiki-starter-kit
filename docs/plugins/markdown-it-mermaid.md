@@ -3,7 +3,7 @@
 <img src="./img/mermaid.webp" class="rounded-md mt-2" alt=""/>
 
 > [!WARNING]
-> 此插件已停止维护。 请使用 oeyoews/mermaid 插件
+> 此插件已停止维护。 请使用 oeyoews/mermaid 插件；需要全部图种时再启用 oeyoews/mermaid-full
 
 > 一个 markdownit 的 tiddlywiki mermaid 插件 .
 

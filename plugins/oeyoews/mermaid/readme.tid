@@ -1,30 +1,37 @@
 title: $:/plugins/oeyoews/mermaid/readme
-description: Mermaid Tiny Plugin(only support flowchart, state and pie)
+description: Mermaid 13 base plugin
+
+!! 功能特点
+
+* 基于 Mermaid 13
+* 默认支持 flowchart、state、pie、info、sequence
+* 支持下载 SVG 格式的图表（点击图表左上角的下载按钮）
+* 支持视觉全屏显示图表（点击图表左上角的全屏按钮，按 Esc 或再次点击可退出）
+* 启用 `$:/plugins/oeyoews/mermaid-full` 后可渲染其余官方图种
+
+!! 使用方法
+
+{{$:/plugins/oeyoews/mermaid/example}}
+
+!! 图表示例
+
+!!! info
 
 ```mermaid
 info
 ```
+
+!!! flowchart
 
 ```mermaid
 graph
 Hello --> World
 ```
 
-!! 功能特点
-
-* 支持 Mermaid 图表渲染
-* 支持下载 SVG 格式的图表（点击图表左上角的下载按钮）
-* 支持全屏显示图表（点击图表左上角的全屏按钮）
-
-!! 使用方法
-
-{{$:/plugins/oeyoews/mermaid/example}}
-
 ```mermaid
 ---
 config:
   theme: forest
-  look: handDrawn
 ---
 flowchart TD
     Start([2004 TiddlyWiki 发布<br>作者: Jeremy Ruston]) --> Classic[TiddlyWiki Classic]
@@ -42,4 +49,33 @@ flowchart TD
 
     TW5 -->|持续迭代| Evolve[增强 Tiddler 引擎、插件与主题（2020+）]
     Evolve --> Future[未来方向：协作、多端同步、更多集成]
+```
+
+!!! state
+
+```mermaid
+stateDiagram
+    [*] --> Still
+    Still --> Moving
+    Moving --> Crash
+    Crash --> [*]
+```
+
+!!! pie
+
+```mermaid
+pie title Pets
+    "Dogs" : 386
+    "Cats" : 85
+    "Rats" : 15
+```
+
+!!! sequence
+
+```mermaid
+sequenceDiagram
+    participant TW as TiddlyWiki
+    participant M as Mermaid
+    TW->>M: 渲染代码块
+    M-->>TW: 返回 SVG
 ```

@@ -1,7 +1,7 @@
 {
 	"tiddlers": [
 		{
-			"file": "mermaid.tiny.js",
+			"file": "mermaid.js",
 			"fields": {
 				"type": "application/javascript",
 				"module-type": "library",

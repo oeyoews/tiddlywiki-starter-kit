@@ -1,0 +1,7 @@
+title: $:/plugins/oeyoews/mermaid-full/example
+type: text/plain
+
+```mermaid
+classDiagram
+    Animal <|-- Duck
+```

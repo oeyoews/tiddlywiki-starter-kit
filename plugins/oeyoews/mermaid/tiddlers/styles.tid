@@ -38,7 +38,7 @@ tags: $:/tags/Stylesheet
 }
 
 /* 确保 mermaid 容器是相对定位 */
-pre.mermaid {
+pre.mermaid-container {
   position: relative;
 }
 
@@ -66,22 +66,40 @@ html.dark .mermaid-fullscreen-btn:hover {
   background-color: rgba(70, 70, 70, 0.9);
 }
 
-/* 全屏模式下的样式 */
-:fullscreen pre.mermaid-container {
+/* 视觉全屏：覆盖视口并把图表居中，不进入浏览器原生全屏 */
+body.mermaid-visual-fullscreen-open {
+  overflow: hidden;
+}
+
+.mermaid-fullscreen-placeholder {
   width: 100%;
-  height: 100%;
+}
+
+pre.mermaid-container.mermaid-visual-fullscreen {
+  position: fixed;
+  inset: 0;
+  z-index: 20000;
+  box-sizing: border-box;
+  width: 100vw;
+  height: 100vh;
+  margin: 0;
+  padding: 24px;
   display: flex;
   align-items: center;
   justify-content: center;
+  overflow: auto;
   background-color: white;
 }
 
-:fullscreen pre.mermaid-container svg {
-  max-width: 90%;
-  max-height: 90%;
+pre.mermaid-container.mermaid-visual-fullscreen svg[id^="mermaid_"] {
+  max-width: 90vw;
+  max-height: 90vh;
+  width: auto;
+  height: auto;
+  margin: 0;
 }
 
-html.dark :fullscreen pre.mermaid-container {
+html.dark pre.mermaid-container.mermaid-visual-fullscreen {
   background-color: #333;
 }
 \end
