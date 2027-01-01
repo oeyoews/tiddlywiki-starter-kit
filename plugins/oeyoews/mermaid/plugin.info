@@ -10,5 +10,8 @@
   "meat#disabled": "yes",
   "qrcode": "yes",
   "created": "2024-08-24",
+  "conflicts": [
+    "$:/plugins/oeyoews/pele"
+  ],
   "list": "readme"
 }

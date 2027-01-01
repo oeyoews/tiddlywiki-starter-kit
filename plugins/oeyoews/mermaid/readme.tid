@@ -8,6 +8,7 @@ description: Mermaid 13 base plugin
 * 支持下载 SVG 格式的图表（点击图表左上角的下载按钮）
 * 支持视觉全屏显示图表（点击图表左上角的全屏按钮，按 Esc 或再次点击可退出）
 * 启用 `$:/plugins/oeyoews/mermaid-full` 后可渲染其余官方图种
+* 与 `$:/plugins/oeyoews/pele` 冲突，不能同时启用
 
 !! 使用方法
 

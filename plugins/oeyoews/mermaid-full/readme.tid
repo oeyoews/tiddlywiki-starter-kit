@@ -5,6 +5,7 @@ description: Mermaid 13 full diagram pack
 
 * 依赖 `$:/plugins/oeyoews/mermaid`
 * 补齐 Mermaid 13 其余官方图种
+* 与 `$:/plugins/oeyoews/pele` 冲突，不能同时启用
 
 !! 使用方法
 

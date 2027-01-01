@@ -1,0 +1,474 @@
+title: $:/plugins/oeyoews/pele/readme
+description: Pele plugin for Mermaid diagrams
+
+!! 冲突声明
+
+本插件与 `$:/plugins/oeyoews/mermaid`、`$:/plugins/oeyoews/mermaid-full` 冲突。
+
+三者都会接管 `mermaid` 代码块，并改写同一个 `codeblock` 组件。请只启用其中一套：
+
+* 使用 Pele：启用本插件，并关闭 `mermaid` 与 `mermaid-full`
+* 使用 Mermaid：启用 `mermaid`，需要其余图种时再启用 `mermaid-full`，并关闭本插件
+
+若同时启用，本插件会停止渲染，把 `mermaid` 代码块交回 Mermaid 插件。
+
+!! 功能特点
+
+* 基于 Pele 1.13，用更小的运行时渲染 Mermaid 语法
+* 默认支持 Pele 覆盖的全部官方图种，无需再装 full 插件
+* 颜色跟随当前调色板，通过 CSS 变量切换
+* 支持下载 SVG 格式的图表（点击图表左上角的下载按钮）
+* 支持视觉全屏显示图表（点击图表左上角的全屏按钮，按 Esc 或再次点击可退出）
+
+!! 使用方法
+
+{{$:/plugins/oeyoews/pele/example}}
+
+!! 支持的图种
+
+| 图种 | 关键字 |
+| --- | --- |
+| Flowchart | `graph`、`flowchart` |
+| Swimlane | `swimlane-beta` |
+| Sequence | `sequenceDiagram` |
+| Class | `classDiagram` |
+| State | `stateDiagram`、`stateDiagram-v2` |
+| Entity relationship | `erDiagram` |
+| Gantt | `gantt` |
+| Git graph | `gitGraph` |
+| Pie | `pie` |
+| Mindmap | `mindmap` |
+| Kanban | `kanban` |
+| Timeline | `timeline` |
+| User journey | `journey` |
+| Quadrant chart | `quadrantChart` |
+| XY chart | `xychart`、`xychart-beta` |
+| Requirement | `requirementDiagram` |
+| Sankey | `sankey`、`sankey-beta` |
+| Architecture | `architecture-beta` |
+| C4 | `C4Context`、`C4Container`、`C4Component`、`C4Dynamic`、`C4Deployment` |
+| Block | `block`、`block-beta` |
+| Agentflow | `agentflow-beta` |
+| Railroad | `railroad-beta`、`railroad-ebnf-beta`、`railroad-abnf-beta`、`railroad-peg-beta` |
+| Tree view | `treeView-beta` |
+| Cynefin | `cynefin-beta` |
+| Wardley map | `wardley-beta` |
+| Event modeling | `eventmodeling` |
+| Use case | `usecase-beta` |
+| Venn | `venn-beta` |
+| Ishikawa | `ishikawa`、`ishikawa-beta` |
+| Packet | `packet`、`packet-beta` |
+| Radar | `radar-beta` |
+| Treemap | `treemap`、`treemap-beta` |
+| Info | `info` |
+
+!! 图表示例
+
+!!! info
+
+```mermaid
+info
+```
+
+!!! flowchart
+
+```mermaid
+graph
+Hello --> World
+```
+
+```mermaid
+flowchart TD
+    Start([2004 TiddlyWiki 发布<br>作者: Jeremy Ruston]) --> Classic[TiddlyWiki Classic]
+
+    Classic -->|插件系统发展| Plugins[插件/宏生态丰富]
+    Classic -->|局限性显现| Limitations[浏览器兼容性差、扩展困难]
+    Classic --> TiddlyWeb[TiddlyWeb 项目尝试]
+
+    Limitations --> Rewrite[重新架构 TW2013]
+    Rewrite --> TW5[TiddlyWiki5 发布2014]
+
+    TW5 --> Features[模块化架构 + 可扩展核心]
+    Features --> NodeSupport[支持 Node.js环境]
+    Features --> ModernUI[现代化界面 + Markdown 支持]
+
+    TW5 -->|持续迭代| Evolve[增强 Tiddler 引擎、插件与主题（2020+）]
+    Evolve --> Future[未来方向：协作、多端同步、更多集成]
+```
+
+!!! swimlane
+
+```mermaid
+swimlane-beta LR
+  subgraph Customer
+    browse[Browse]
+    order[Place order]
+  end
+  subgraph Shop
+    pack[Pack]
+    ship[Ship]
+  end
+  browse --> order --> pack --> ship
+```
+
+!!! sequence
+
+```mermaid
+sequenceDiagram
+    participant TW as TiddlyWiki
+    participant P as Pele
+    TW->>P: 渲染代码块
+    P-->>TW: 返回 SVG
+```
+
+!!! class
+
+```mermaid
+classDiagram
+    class Plugin {
+      +render()
+    }
+    class Pele {
+      +mount()
+    }
+    Plugin <|-- Pele
+```
+
+!!! state
+
+```mermaid
+stateDiagram-v2
+    [*] --> Still
+    Still --> Moving
+    Moving --> Crash
+    Crash --> [*]
+```
+
+!!! er
+
+```mermaid
+erDiagram
+    CUSTOMER ||--o{ ORDER : places
+    ORDER ||--|{ LINE-ITEM : contains
+```
+
+!!! gantt
+
+```mermaid
+gantt
+    title Plugin Plan
+    dateFormat YYYY-MM-DD
+    section Build
+        Base plugin :a1, 2026-12-20, 3d
+        Full plugin :after a1, 2d
+```
+
+!!! gitGraph
+
+```mermaid
+gitGraph
+   commit
+   branch develop
+   checkout develop
+   commit
+   checkout main
+   merge develop
+```
+
+!!! pie
+
+```mermaid
+pie title Pets
+    "Dogs" : 386
+    "Cats" : 85
+    "Rats" : 15
+```
+
+!!! mindmap
+
+```mermaid
+mindmap
+  root((Pele))
+    flowchart
+    sequence
+    class
+```
+
+!!! kanban
+
+```mermaid
+kanban
+  todo[Todo]
+    docs[Write examples]
+  doing[In progress]
+    render[Render diagrams]
+  done[Done]
+    ship[Ship plugin]
+```
+
+!!! timeline
+
+```mermaid
+timeline
+    title TiddlyWiki History
+    2004 : TiddlyWiki Classic
+    2014 : TiddlyWiki5
+    2026 : Pele plugin
+```
+
+!!! journey
+
+```mermaid
+journey
+    title Write a diagram
+    section Draft
+      Open wiki: 5: Me
+      Write mermaid: 4: Me
+    section Review
+      Check SVG: 3: Me
+```
+
+!!! quadrant
+
+```mermaid
+quadrantChart
+    title Reach and engagement
+    x-axis Low Reach --> High Reach
+    y-axis Low Engagement --> High Engagement
+    quadrant-1 Expand
+    quadrant-2 Promote
+    quadrant-3 Re-evaluate
+    quadrant-4 Improve
+    Campaign A: [0.3, 0.6]
+    Campaign B: [0.7, 0.4]
+```
+
+!!! xychart
+
+```mermaid
+xychart
+    title "Sales"
+    x-axis [jan, feb, mar]
+    y-axis "Revenue" 0 --> 100
+    bar [50, 60, 75]
+    line [50, 60, 75]
+```
+
+!!! requirement
+
+```mermaid
+requirementDiagram
+    requirement render_req {
+    id: 1
+    text: Render mermaid blocks.
+    risk: low
+    verifymethod: test
+    }
+    element plugin {
+    type: tiddlywiki
+    }
+    plugin - satisfies -> render_req
+```
+
+!!! sankey
+
+```mermaid
+sankey
+
+Wiki,Plugin,8
+Plugin,SVG,8
+Plugin,Error,1
+```
+
+!!! architecture
+
+```mermaid
+architecture-beta
+    group api(cloud)[API]
+    service db(database)[Database] in api
+    service server(server)[Server] in api
+    db:R --> L:server
+```
+
+!!! c4
+
+```mermaid
+C4Context
+    title Wiki Context
+    Person(user, "Reader")
+    System(wiki, "TiddlyWiki", "Local notebook")
+    Rel(user, wiki, "Reads")
+```
+
+!!! block
+
+```mermaid
+block
+  columns 3
+  a["Wiki"] b["Plugin"] c["SVG"]
+  a --> b --> c
+```
+
+!!! agentflow
+
+```mermaid
+agentflow-beta TB
+  flow reviewer["Review Agent"]
+    changes["Gather changes"]@{ shape: input }
+    analyse["Analyse diff"]@{ shape: task }
+    lint["run_linter"]@{ shape: tool }
+    ok["Clean?"]@{ shape: decision }
+    changes --> analyse --> lint --> ok
+  end
+```
+
+!!! railroad
+
+```mermaid
+railroad-beta
+title Expression
+expression = sequence(nonterminal("term"), optional(terminal(";"))) ;
+term = choice(terminal("id"), terminal("number")) ;
+```
+
+!!! railroad-ebnf
+
+```mermaid
+railroad-ebnf-beta
+title Digit
+digit = "0" | "1" | "2" | "3" | "4" | "5" | "6" | "7" | "8" | "9" ;
+```
+
+!!! railroad-abnf
+
+```mermaid
+railroad-abnf-beta
+title Phone
+phone = [ "+" country-code ] subscriber ;
+country-code = 1*DIGIT ;
+subscriber = 1*( DIGIT / "-" ) ;
+```
+
+!!! railroad-peg
+
+```mermaid
+railroad-peg-beta
+title Identifier
+Identifier <- Letter Letter* ;
+Letter <- "a" / "b" / "c" ;
+```
+
+!!! treeView
+
+```mermaid
+treeView-beta
+    plugins/
+        pele/
+            readme.tid
+        mermaid/
+            readme.tid
+```
+
+!!! cynefin
+
+```mermaid
+cynefin-beta
+  title Incident Response
+  complex
+    "Investigate root cause"
+  complicated
+    "Expert review"
+  clear
+    "Restart service"
+  chaotic
+    "Page on-call"
+  confusion
+    "Unknown failure"
+```
+
+!!! wardley
+
+```mermaid
+wardley-beta
+title Tea Shop
+anchor Business [0.95, 0.63]
+component Cup of Tea [0.79, 0.61]
+component Tea [0.63, 0.81]
+Business -> Cup of Tea
+Cup of Tea -> Tea
+```
+
+!!! eventmodeling
+
+```mermaid
+eventmodeling
+
+tf 01 ui CartUI
+tf 02 cmd AddItem
+tf 03 evt ItemAdded
+```
+
+!!! usecase
+
+```mermaid
+usecase-beta
+direction LR
+actor Reader("Reader")
+systemBoundary "Wiki"
+  View("View diagram")
+end
+Reader --> View
+```
+
+!!! venn
+
+```mermaid
+venn-beta
+  title Team overlap
+  set Frontend
+  set Backend
+  union Frontend,Backend["APIs"]
+```
+
+!!! ishikawa
+
+```mermaid
+ishikawa-beta
+    Blurry Photo
+    Process
+        Out of focus
+        Shutter speed too slow
+    User
+        Shaky hands
+```
+
+!!! packet
+
+```mermaid
+packet
+0-15: "Source Port"
+16-31: "Destination Port"
+32-63: "Sequence Number"
+```
+
+!!! radar
+
+```mermaid
+radar-beta
+  title Grades
+  axis m["Math"], s["Science"], e["English"]
+  curve a["Alice"]{85, 90, 80}
+  curve b["Bob"]{70, 75, 85}
+  max 100
+  min 0
+```
+
+!!! treemap
+
+```mermaid
+treemap-beta
+"Plugins"
+    "Pele": 12
+    "Markdown": 20
+    "UI": 15
+```

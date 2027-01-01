@@ -17,6 +17,8 @@
     "build": "node lib/build.mjs && pnpm run docs:build",
     "build:mermaid": "npm run build --prefix packages/mermaid",
     "copy:mermaid": "npm run copy --prefix packages/mermaid",
+    "build:pele": "npm run build --prefix packages/pele",
+    "copy:pele": "npm run copy --prefix packages/pele",
     "build:20": "node --env-file=.env lib/build.mjs && pnpm run docs:build",
     "update:tw": "pnpm install github:oeyoews/TiddlyWiki5 -w",
     "update:tw2": "git clone --depth 1 git@github.com:oeyoews/TiddlyWiki5.git tiddlywiki  ",

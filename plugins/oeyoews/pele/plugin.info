@@ -1,0 +1,18 @@
+{
+  "title": "$:/plugins/oeyoews/pele",
+  "description": "Pele plugin for Mermaid diagrams. Conflicts with mermaid and mermaid-full.",
+  "author": "oeyoews",
+  "version": "1.13.0",
+  "core-version": ">=5.3.0",
+  "type": "application/json",
+  "plugin-type": "plugin",
+  "name": "Pele",
+  "meat#disabled": "yes",
+  "qrcode": "yes",
+  "created": "2027-01-01",
+  "conflicts": [
+    "$:/plugins/oeyoews/mermaid",
+    "$:/plugins/oeyoews/mermaid-full"
+  ],
+  "list": "readme"
+}

@@ -13,5 +13,8 @@
   "dependents": [
     "$:/plugins/oeyoews/mermaid"
   ],
+  "conflicts": [
+    "$:/plugins/oeyoews/pele"
+  ],
   "list": "readme"
 }

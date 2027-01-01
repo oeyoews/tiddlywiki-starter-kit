@@ -1,0 +1,15 @@
+{
+  "name": "@oeyoews/pele",
+  "version": "1.13.0",
+  "private": true,
+  "description": "Bundle Pele for TiddlyWiki plugins",
+  "type": "module",
+  "scripts": {
+    "build": "tsdown && node copy.mjs",
+    "copy": "node copy.mjs"
+  },
+  "devDependencies": {
+    "pele": "1.13.0",
+    "tsdown": "0.23.13"
+  }
+}
